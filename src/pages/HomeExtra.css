@@ -1,0 +1,128 @@
+/* Extra styles for the upgraded Home page.
+   Every class starts with "eh2-" so nothing in App.css is touched. */
+
+.eh2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.eh2-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 8px;
+  border: 2px solid #fa0303;
+  background: #fa0303;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.eh2-btn.ghost {
+  background: transparent;
+}
+
+.eh2-btn:hover {
+  filter: brightness(1.15);
+}
+
+.eh2-section {
+  padding: 56px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eh2-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.eh2-stat {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 20px 12px;
+}
+
+.eh2-stat strong {
+  display: block;
+  font-size: 1.6rem;
+  color: #fa0303;
+}
+
+.eh2-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 20px 0 8px;
+}
+
+.eh2-tabs button {
+  background: transparent;
+  color: inherit;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.eh2-tabs button[aria-pressed="true"] {
+  background: #fa0303;
+  border-color: #fa0303;
+  color: #ffffff;
+}
+
+.eh2-quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  text-align: left;
+}
+
+.eh2-quote {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.eh2-quote p {
+  margin: 0 0 12px;
+  font-style: italic;
+}
+
+.eh2-quote span {
+  color: #fa0303;
+  font-weight: 600;
+}
+
+.eh2-visit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  text-align: left;
+}
+
+.eh2-visit > div {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.eh2-visit h3 {
+  margin-top: 0;
+  color: #fa0303;
+}

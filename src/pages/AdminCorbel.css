@@ -1,0 +1,309 @@
+@import url("https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&display=swap");
+
+/* ---------- tokens: light ---------- */
+.admin-dashboard {
+  --bg: #efefed;
+  --surface: #fcfcfb;
+  --surface-soft: rgba(17,17,17,.05);
+  --surface-hover: rgba(17,17,17,.08);
+  --text: #121212;
+  --text-strong: #121212;
+  --muted: #636360;
+  --border: rgba(17,17,17,.09);
+  --orange: #121212;
+  --orange-hover: #2a2a2a;
+  --orange-soft: rgba(17,17,17,.07);
+
+  --cb-glass: rgba(255,255,255,.64);
+  --cb-glass-2: rgba(255,255,255,.78);
+  --cb-rim: rgba(255,255,255,.92);
+  --cb-line-2: rgba(17,17,17,.17);
+  --cb-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 22px 44px -30px rgba(0,0,0,.22);
+  --cb-ink: #121212;
+  --cb-on-ink: #f6f6f4;
+  --cb-dock: #121212;
+  --cb-on-dock: #f6f6f4;
+  --cb-c1: #121212; --cb-c2: #8e8e89; --cb-c3: #b4b4af; --cb-c4: #6a6a66; --cb-c5: #d2d2cd;
+}
+
+/* ---------- tokens: dark ---------- */
+.admin-dashboard[data-theme="dark"] {
+  --bg: #0b0b0b;
+  --surface: #161616;
+  --surface-soft: rgba(255,255,255,.06);
+  --surface-hover: rgba(255,255,255,.09);
+  --text: #ededeb;
+  --text-strong: #ffffff;
+  --muted: #a9a9a5;
+  --border: rgba(255,255,255,.085);
+  --orange: #ededeb;
+  --orange-hover: #ffffff;
+  --orange-soft: rgba(255,255,255,.1);
+
+  --cb-glass: rgba(255,255,255,.045);
+  --cb-glass-2: rgba(255,255,255,.08);
+  --cb-rim: rgba(255,255,255,.075);
+  --cb-line-2: rgba(255,255,255,.16);
+  --cb-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 24px 48px -30px rgba(0,0,0,.8);
+  --cb-ink: #ededeb;
+  --cb-on-ink: #111111;
+  --cb-dock: rgba(255,255,255,.08);
+  --cb-on-dock: #ededeb;
+  --cb-c1: #ededeb; --cb-c2: #6c6c68; --cb-c3: #a9a9a5; --cb-c4: #8e8e8a; --cb-c5: #c4c4bf;
+}
+
+.admin-dashboard {
+  display: block !important;
+  background: var(--bg) !important;
+  color: var(--text);
+  font-family: "Urbanist", "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+
+  & :is(h1, h2, h3, h4) { font-family: inherit !important; }
+  .admin-brand-icon, .admin-avatar { font-family: inherit !important; }
+
+  /* ---------- the dock (sidebar) ---------- */
+  .admin-sidebar {
+    position: fixed !important;
+    left: 20px; top: 50% !important; bottom: auto !important;
+    transform: translateY(-50%);
+    width: auto !important; height: auto !important; min-height: 0 !important;
+    padding: 8px !important;
+    align-items: center; gap: 6px;
+    border: 0 !important; border-radius: 999px !important;
+    background: var(--cb-dock) !important;
+    color: var(--cb-on-dock) !important;
+    box-shadow: 0 20px 40px -18px rgba(10,20,30,.5) !important;
+    overflow: visible !important;
+    z-index: 40;
+  }
+  .admin-sidebar .admin-brand { margin: 2px 0 6px; padding: 0 !important; border: 0 !important; }
+  .admin-sidebar .admin-brand > div,
+  .admin-sidebar .admin-nav-label,
+  .admin-sidebar .admin-sidebar-bottom { display: none !important; }
+  .admin-sidebar .admin-brand-icon {
+    width: 40px; height: 40px; display: grid; place-items: center;
+    border: 0 !important; border-radius: 13px;
+    background: var(--cb-on-dock) !important; color: #121212 !important;
+    font-weight: 700; box-shadow: none !important;
+  }
+  .admin-nav {
+    display: flex !important; flex-direction: column; gap: 4px;
+    padding: 0 !important; overflow: visible !important;
+  }
+  .admin-nav button {
+    position: relative;
+    width: 44px; height: 44px; min-height: 0 !important; padding: 0 !important;
+    display: grid !important; place-items: center;
+    border: 0 !important; border-radius: 50% !important;
+    background: transparent !important;
+    color: var(--cb-on-dock) !important;
+    box-shadow: none !important;
+    opacity: .74; transition: opacity .2s, background-color .2s;
+  }
+  .admin-nav button:hover,
+  .admin-nav button.active { opacity: 1; background: rgba(255,255,255,.14) !important; }
+  .admin-nav-icon { width: auto !important; font-size: 18px; line-height: 1; }
+  .admin-nav-badge,
+  .admin-nav button.active .admin-nav-badge {
+    position: absolute; right: 0; top: 2px; margin: 0 !important;
+    min-width: 18px; height: 18px; padding: 0 5px;
+    display: grid; place-items: center;
+    border-radius: 999px; background: #d2d2cd !important; color: #121212 !important;
+    font-size: 11px; font-weight: 700;
+  }
+  /* the page name shows as a tooltip */
+  .admin-nav button > span:not(.admin-nav-icon):not(.admin-nav-badge) {
+    position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%);
+    padding: 6px 10px; border-radius: 10px;
+    background: var(--surface); color: var(--text);
+    box-shadow: 0 24px 60px -18px rgba(0,0,0,.35);
+    font-size: 12.5px; font-weight: 600; white-space: nowrap;
+    pointer-events: none; opacity: 0; transition: opacity .18s;
+  }
+  .admin-nav button:hover > span:not(.admin-nav-icon):not(.admin-nav-badge) { opacity: 1; }
+
+  /* ---------- page frame ---------- */
+  .admin-main {
+    margin-left: 104px !important; width: auto !important; max-width: none !important;
+    padding: 0 28px 40px 0 !important;
+    background: transparent !important; min-width: 0;
+  }
+  .admin-topbar {
+    position: static !important; background: transparent !important;
+    border: 0 !important; box-shadow: none !important;
+    padding: 22px 0 18px !important; margin: 0 !important; min-height: 0 !important;
+    flex-wrap: wrap;
+  }
+  .admin-topbar h1 { font-size: clamp(28px, 2.4vw, 38px); font-weight: 600; letter-spacing: -.025em; line-height: 1.04; }
+  .admin-topbar-actions { flex-wrap: wrap; justify-content: flex-end; }
+  .admin-eyebrow { color: var(--muted) !important; font-weight: 600; letter-spacing: .06em; font-size: 11px; }
+  .admin-content { padding: 0 !important; background: transparent !important; }
+  .admin-section-heading h2, .admin-panel-heading h2 { font-weight: 600; letter-spacing: -.01em; }
+
+  .admin-welcome {
+    border: 0 !important; border-radius: 22px !important;
+    background: linear-gradient(140deg, #121212, #2a2a2a) !important;
+    color: #f6f6f4 !important; box-shadow: none !important;
+  }
+  .admin-welcome::before, .admin-welcome::after { display: none !important; }
+  .admin-welcome h2, .admin-welcome p { color: inherit !important; }
+  .admin-welcome .admin-eyebrow { color: #a9a9a5 !important; }
+  .admin-fire { border-radius: 18px !important; background: rgba(255,255,255,.1) !important; color: #f6f6f4 !important; border: 0 !important; }
+
+  /* ---------- panes ---------- */
+  .admin-panel,
+  .admin-analytics-card,
+  .analytics-card,
+  .analytics-kpi,
+  .admin-stat-card,
+  .admin-kpi-mini-card,
+  .admin-status-card,
+  .admin-cohort-box,
+  .admin-pagination,
+  .om-card {
+    border: 0 !important; border-radius: 22px !important;
+    background: var(--cb-glass) !important;
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow) !important;
+  }
+  .admin-status-card { border-left: 0 !important; }
+  .admin-stat-card::after { content: none !important; }
+  .admin-stat-card h3, .analytics-kpi strong { font-size: 26px; font-weight: 600; letter-spacing: -.025em; }
+  .admin-stat-icon { border: 0 !important; border-radius: 12px !important; background: var(--surface-soft) !important; color: inherit !important; }
+
+  /* first tile is the solid one */
+  .admin-stat-card:first-child,
+  .analytics-kpi.is-accent {
+    background: var(--cb-ink) !important;
+    color: var(--cb-on-ink) !important;
+  }
+  .admin-stat-card:first-child p,
+  .admin-stat-card:first-child h3,
+  .admin-stat-card:first-child span,
+  .analytics-kpi.is-accent strong,
+  .analytics-kpi.is-accent span,
+  .analytics-kpi.is-accent small { color: inherit !important; }
+  .admin-stat-card:first-child .admin-stat-icon { background: rgba(127,127,127,.25) !important; }
+
+  .admin-details-modal {
+    border: 0 !important; border-radius: 28px !important;
+    background: var(--surface) !important; color: var(--text);
+    box-shadow: 0 24px 60px -18px rgba(0,0,0,.45), inset 0 0 0 1px var(--border) !important;
+  }
+  .admin-details-field, .admin-details-notes { border: 0 !important; border-radius: 16px !important; background: var(--surface-soft) !important; }
+  .admin-details-close { border: 0 !important; border-radius: 50% !important; }
+
+  /* ---------- pill tabs ---------- */
+  .admin-tabs {
+    gap: 2px; padding: 4px; border: 0 !important; border-radius: 999px !important;
+    background: var(--cb-glass) !important; box-shadow: inset 0 0 0 1px var(--cb-rim) !important;
+  }
+  .admin-tab {
+    border: 0 !important; border-radius: 999px !important;
+    background: transparent !important; color: var(--muted) !important;
+    padding: 0 16px; font-weight: 600; font-size: 13px; box-shadow: none !important;
+  }
+  .admin-tab:hover { background: var(--surface-soft) !important; color: var(--text) !important; }
+  .admin-tab.active { background: var(--cb-ink) !important; color: var(--cb-on-ink) !important; }
+
+  /* ---------- buttons ---------- */
+  .admin-primary-button,
+  .admin-analytics .ember-button.is-primary,
+  .admin-analytics .ember-button[aria-pressed="true"] {
+    border: 0 !important; border-radius: 999px !important;
+    background: var(--cb-ink) !important; color: var(--cb-on-ink) !important;
+    font-weight: 600; box-shadow: none !important;
+  }
+  .admin-primary-button:hover:not(:disabled) { background: var(--orange-hover) !important; transform: none; }
+  .admin-secondary-button,
+  .admin-analytics .ember-button,
+  .admin-theme-toggle,
+  .admin-live-toggle {
+    border: 0 !important; border-radius: 999px !important;
+    background: var(--cb-glass-2) !important; color: var(--text) !important;
+    font-weight: 600; box-shadow: inset 0 0 0 1px var(--cb-line-2) !important;
+  }
+  .admin-secondary-button:hover:not(:disabled),
+  .admin-analytics .ember-button:hover:not(:disabled) { background: var(--surface-hover) !important; color: var(--text) !important; }
+  .admin-analytics .ember-button.is-primary:hover:not(:disabled) { background: var(--orange-hover) !important; color: var(--cb-on-ink) !important; }
+  .admin-analytics .ember-button[aria-pressed="true"] { background: var(--cb-ink) !important; color: var(--cb-on-ink) !important; }
+  .analytics-range-group { border: 0 !important; border-radius: 999px !important; }
+  .analytics-range-group .ember-button { box-shadow: none !important; background: transparent !important; color: var(--muted) !important; }
+  .analytics-range-group .ember-button[aria-pressed="true"] { background: var(--cb-ink) !important; color: var(--cb-on-ink) !important; }
+  .admin-live-toggle.is-live { background: var(--surface-soft) !important; color: var(--text) !important; }
+  .admin-avatar { border: 0 !important; background: var(--cb-ink) !important; color: var(--cb-on-ink) !important; }
+
+  /* ---------- inputs ---------- */
+  .admin-reservation-search,
+  .admin-reservation-status-filter,
+  .admin-status-select,
+  .admin-jump-form input,
+  .analytics-target-form input {
+    min-height: 40px; border: 0 !important; border-radius: 14px !important;
+    background: var(--cb-glass-2) !important; color: var(--text) !important;
+    box-shadow: inset 0 0 0 1px var(--cb-line-2) !important;
+  }
+  .admin-reservation-tools { border: 0 !important; border-radius: 18px !important; background: var(--surface-soft) !important; }
+  .admin-dashboard *:focus-visible { outline-color: var(--text) !important; }
+
+  /* ---------- tables ---------- */
+  .admin-reservations-table-wrap,
+  .analytics-table-wrap {
+    border: 1px solid var(--border) !important; border-radius: 18px !important;
+    background: transparent !important; overflow: auto;
+  }
+  .admin-reservations-table th, .analytics-table th {
+    background: var(--surface-soft) !important; color: var(--muted) !important;
+    font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0;
+  }
+  .admin-reservations-table td { font-size: 13px; }
+  .admin-reservations-table td strong { font-size: 13px; }
+  .admin-reservations-table tbody tr:hover { background: var(--surface-soft); }
+  .admin-reservation-status, .status-pill { border-radius: 999px !important; }
+
+  /* ---------- simple charts ---------- */
+  .admin-analytics-bar-track { background: var(--surface-soft) !important; border-radius: 999px !important; }
+  .admin-analytics-bar-fill { background: var(--cb-c1) !important; border-radius: 999px !important; }
+  .admin-analytics-metric-row, .admin-alert-item, .admin-heatmap-row { border-radius: 14px !important; }
+
+  /* ---------- extras (busy hours, toasts, palette) ---------- */
+  .om-toast { border-radius: 999px !important; }
+}
+
+/* ---------- analytics tokens (light) ---------- */
+.admin-dashboard .admin-analytics {
+  --eh-ember: #121212; --eh-ember-dark: #2a2a2a; --eh-gold: #d2d2cd; --eh-charcoal: #121212;
+  --eh-surface: #fcfcfb; --eh-bg: rgba(17,17,17,.05); --eh-border: rgba(17,17,17,.09);
+  --eh-row-border: rgba(17,17,17,.07); --eh-row-hover: rgba(17,17,17,.04);
+  --eh-text: #121212; --eh-muted: #636360;
+  --eh-grid-stroke: rgba(17,17,17,.14); --eh-axis-tick: #636360;
+  --eh-radius: 22px; --eh-shadow: none; --eh-shadow-hover: 0 14px 30px -16px rgba(0,0,0,.3);
+}
+/* ---------- analytics tokens (dark) ---------- */
+.admin-dashboard[data-theme="dark"] .admin-analytics {
+  --eh-ember: #ededeb; --eh-ember-dark: #ffffff; --eh-gold: #a9a9a5; --eh-charcoal: #ededeb;
+  --eh-surface: #1a1a1a; --eh-bg: rgba(255,255,255,.06); --eh-border: rgba(255,255,255,.085);
+  --eh-row-border: rgba(255,255,255,.06); --eh-row-hover: rgba(255,255,255,.04);
+  --eh-text: #ededeb; --eh-muted: #a9a9a5;
+  --eh-grid-stroke: rgba(255,255,255,.14); --eh-axis-tick: #a9a9a5;
+  --eh-shadow: none; --eh-shadow-hover: 0 14px 30px -16px rgba(0,0,0,.7);
+}
+
+/* ---------- phones: dock moves to the bottom ---------- */
+@media (max-width: 900px) {
+  .admin-dashboard .admin-sidebar {
+    left: 50%; top: auto !important; bottom: 12px !important;
+    transform: translateX(-50%); flex-direction: row;
+  }
+  .admin-dashboard .admin-sidebar .admin-brand { display: none; }
+  .admin-dashboard .admin-nav { flex-direction: row; }
+  .admin-dashboard .admin-nav button > span:not(.admin-nav-icon):not(.admin-nav-badge) { display: none; }
+  .admin-dashboard .admin-main { margin-left: 0 !important; padding: 0 16px 100px !important; }
+}
+
+/* ---------- print keeps your report layout ---------- */
+@media print {
+  .admin-dashboard .admin-sidebar { display: none !important; }
+  .admin-dashboard .admin-main { margin-left: 0 !important; padding: 0 !important; }
+}
