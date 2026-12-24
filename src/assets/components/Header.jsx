@@ -4,7 +4,7 @@ import "./Header.css";
 
 const API = import.meta.env.VITE_API_URL;
 
-function Header() {
+function Header({ theme, onToggleTheme }) {
   const [user, setUser] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
@@ -40,8 +40,7 @@ function Header() {
     };
   }, [location.pathname]);
 
-  // While the side panel is open: Escape closes it and the page behind it
-  // cannot scroll.
+  // Escape closes the side panel and prevents background scrolling.
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -89,6 +88,19 @@ function Header() {
           <span />
           <span />
           <span />
+        </button>
+
+        <button
+          type="button"
+          className="site-theme-toggle"
+          onClick={onToggleTheme}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        >
+          <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
+          <span className="site-theme-label">
+            {theme === "dark" ? "Light" : "Dark"}
+          </span>
         </button>
 
         <Link
@@ -191,6 +203,16 @@ function Header() {
         </nav>
 
         <div className="site-drawer-auth">
+          <button
+            type="button"
+            className="site-btn site-btn-outline site-drawer-theme"
+            onClick={onToggleTheme}
+          >
+            {theme === "dark"
+              ? "☀ Switch to Light Mode"
+              : "☾ Switch to Dark Mode"}
+          </button>
+
           {user ? (
             <>
               <p className="site-drawer-greeting">

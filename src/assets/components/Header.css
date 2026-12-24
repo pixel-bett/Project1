@@ -1,4 +1,6 @@
-/* Site header — uses the colour variables from App.css */
+/* Site header and side drawer.
+   Theme colours (--theme-*) come from index.css.
+   Fixed brand colours (--ember-orange) come from App.css. */
 
 .site-header {
   position: relative;
@@ -9,8 +11,8 @@
   width: 100%;
   min-height: 100px;
   padding: 12px 6%;
-  background: var(--ember-deep-black);
-  border-bottom: 1px solid #493326;
+  background: var(--theme-page);
+  border-bottom: 1px solid var(--theme-border);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
 }
 
@@ -37,7 +39,7 @@
 .site-nav a {
   position: relative;
   padding: 10px 14px;
-  color: var(--ember-cream);
+  color: var(--theme-text);
   font-size: 0.95rem;
   font-weight: 600;
   border-radius: 5px;
@@ -61,8 +63,8 @@
 }
 
 .site-nav a:hover {
-  color: var(--ember-gold);
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--theme-accent);
+  background: var(--theme-surface-alt);
 }
 
 .site-nav a:hover::after,
@@ -71,7 +73,7 @@
 }
 
 .site-nav a.active {
-  color: var(--ember-gold);
+  color: var(--theme-accent);
 }
 
 /* Greeting, login and logout */
@@ -85,28 +87,28 @@
 .site-greeting {
   max-width: 170px;
   overflow: hidden;
-  color: var(--ember-muted);
+  color: var(--theme-text);
   font-size: 0.92rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .site-greeting strong {
-  color: var(--ember-cream);
   font-weight: 600;
 }
 
 .site-auth-link {
   padding: 10px 8px;
-  color: var(--ember-cream);
+  color: var(--theme-text);
   font-size: 0.95rem;
   font-weight: 600;
 }
 
 .site-auth-link:hover {
-  color: var(--ember-gold);
+  color: var(--theme-accent);
 }
 
+/* Buttons */
 .site-btn {
   display: inline-flex;
   align-items: center;
@@ -131,20 +133,21 @@
 .site-btn-solid:hover {
   border-color: var(--ember-orange-hover);
   background: var(--ember-orange-hover);
+  color: #fff;
 }
 
 .site-btn-outline {
-  border-color: rgba(248, 243, 237, 0.4);
+  border-color: var(--theme-muted);
   background: transparent;
-  color: var(--ember-cream);
+  color: var(--theme-text);
 }
 
 .site-btn-outline:hover {
-  border-color: var(--ember-gold);
-  color: var(--ember-gold);
+  border-color: var(--theme-accent);
+  color: var(--theme-accent);
 }
 
-/* Three-line menu button (always visible, left of the logo) */
+/* Three-line menu button */
 .site-menu-toggle {
   display: flex;
   flex-direction: column;
@@ -154,7 +157,7 @@
   width: 46px;
   height: 46px;
   padding: 0 11px;
-  border: 1px solid rgba(248, 243, 237, 0.4);
+  border: 1px solid var(--theme-muted);
   border-radius: 5px;
   background: transparent;
   transition: border-color var(--ember-transition);
@@ -164,19 +167,56 @@
   display: block;
   width: 100%;
   height: 2px;
-  background: var(--ember-cream);
+  background: var(--theme-text);
   transition: background var(--ember-transition);
 }
 
 .site-menu-toggle:hover {
-  border-color: var(--ember-gold);
+  border-color: var(--theme-accent);
 }
 
 .site-menu-toggle:hover span {
-  background: var(--ember-gold);
+  background: var(--theme-accent);
 }
 
-/* Side panel (slides in from the left) and the dim layer behind it */
+/* Light/dark toggle */
+.site-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 42px;
+  padding: 8px 13px;
+  border: 1px solid var(--theme-border);
+  border-radius: 30px;
+  background: var(--theme-surface-alt);
+  color: var(--theme-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.25s ease;
+}
+
+.site-theme-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--ember-orange);
+}
+
+.site-theme-toggle > span:first-child {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.site-theme-label {
+  white-space: nowrap;
+}
+
+/* Side panel and the dim layer behind it */
 .site-overlay {
   position: fixed;
   inset: 0;
@@ -202,8 +242,9 @@
   width: min(320px, 85vw);
   height: 100%;
   overflow-y: auto;
-  background: var(--ember-deep-black);
-  border-right: 1px solid #493326;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-right: 1px solid var(--theme-border);
   box-shadow: 12px 0 40px rgba(0, 0, 0, 0.4);
   visibility: hidden;
   transform: translateX(-100%);
@@ -223,11 +264,11 @@
   align-items: center;
   justify-content: space-between;
   padding: 24px 24px 20px;
-  border-bottom: 1px solid var(--ember-brown-light);
+  border-bottom: 1px solid var(--theme-border);
 }
 
 .site-drawer-title {
-  color: var(--ember-gold);
+  color: var(--theme-text);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1rem;
   letter-spacing: 0.14em;
@@ -236,17 +277,17 @@
 .site-drawer-close {
   width: 40px;
   height: 40px;
-  border: 1px solid rgba(248, 243, 237, 0.3);
+  border: 1px solid var(--theme-muted);
   border-radius: 5px;
   background: transparent;
-  color: var(--ember-cream);
+  color: var(--theme-text);
   font-size: 1.6rem;
   line-height: 1;
 }
 
 .site-drawer-close:hover {
-  border-color: var(--ember-gold);
-  color: var(--ember-gold);
+  border-color: var(--theme-accent);
+  color: var(--theme-accent);
 }
 
 .site-drawer-nav {
@@ -258,7 +299,7 @@
 .site-drawer-nav a {
   padding: 15px 24px;
   border-left: 3px solid transparent;
-  color: var(--ember-cream);
+  color: var(--theme-text);
   font-size: 1rem;
   font-weight: 600;
   transition:
@@ -267,15 +308,14 @@
     border-color var(--ember-transition);
 }
 
-.site-drawer-nav a:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--ember-gold);
+.site-drawer-nav a:hover,
+.site-drawer-nav a.active {
+  background: var(--theme-surface-alt);
+  color: var(--theme-accent);
 }
 
 .site-drawer-nav a.active {
   border-left-color: var(--ember-orange);
-  background: rgba(217, 119, 50, 0.1);
-  color: var(--ember-gold);
 }
 
 .site-drawer-auth {
@@ -284,27 +324,33 @@
   gap: 12px;
   margin-top: auto;
   padding: 22px 24px 28px;
-  border-top: 1px solid var(--ember-brown-light);
+  border-top: 1px solid var(--theme-border);
 }
 
 .site-drawer-auth .site-btn {
   width: 100%;
 }
 
+.site-drawer-theme {
+  min-height: 46px;
+  background: var(--theme-surface-alt);
+}
+
 .site-drawer-greeting {
   margin: 0 0 4px;
-  color: var(--ember-muted);
+  color: var(--theme-muted);
   font-size: 0.92rem;
 }
 
 .site-drawer-greeting strong {
-  color: var(--ember-cream);
+  color: var(--theme-text);
   font-weight: 600;
 }
 
-/* Narrow screens: the header links hide, the panel has them */
+/* Narrow screens: header links hide, the drawer has them */
 @media (max-width: 1100px) {
   .site-header {
+    flex-wrap: wrap;
     gap: 16px;
     padding: 12px 5%;
   }
@@ -313,16 +359,30 @@
   .site-auth {
     display: none;
   }
+
+  .site-theme-toggle {
+    margin-left: auto;
+  }
 }
 
 /* Phones */
 @media (max-width: 480px) {
+  .site-header {
+    min-height: 80px;
+  }
+
   .site-header-logo {
     width: 56px;
     height: 56px;
   }
 
-  .site-header {
-    min-height: 80px;
+  .site-theme-toggle {
+    min-height: 38px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .site-theme-toggle > span:first-child {
+    font-size: 16px;
   }
 }

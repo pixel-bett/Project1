@@ -288,12 +288,16 @@ p {
 /* Features */
 .home-page .features-section {
   padding: 65px 8%;
-  background: #211b17;
+  background: var(--theme-surface);
 }
 .home-page .features-section > h2 {
   margin-bottom: 30px;
-  color: var(--ember-cream);
+  color: var(--theme-text);
   font-size: clamp(2rem, 4vw, 3rem);
+}
+.home-page .features-section .section-eyebrow,
+.home-page .daily-menu .section-eyebrow {
+  color: var(--theme-accent);
 }
 .home-page .features-grid {
   display: grid;
@@ -302,9 +306,9 @@ p {
 }
 .home-page .feature-card {
   padding: 26px;
-  border: 1px solid var(--ember-border);
+  border: 1px solid var(--theme-border);
   border-radius: 7px;
-  background: var(--ember-brown);
+  background: var(--theme-surface-alt);
   transition:
     border-color var(--ember-transition),
     transform var(--ember-transition);
@@ -320,12 +324,12 @@ p {
 }
 .home-page .feature-card h3 {
   margin-bottom: 10px;
-  color: var(--ember-gold);
+  color: var(--theme-accent);
   font-size: 1.35rem;
 }
 .home-page .feature-card p {
   margin-bottom: 0;
-  color: var(--ember-muted);
+  color: var(--theme-muted);
   line-height: 1.8;
 }
 
@@ -333,19 +337,19 @@ p {
 .home-page .menu-preview {
   padding: 65px 8%;
   overflow: hidden;
-  background: var(--ember-deep-black);
+  background: var(--theme-page);
 }
 .home-page .menu-preview h2 {
   margin-bottom: 28px;
-  color: var(--ember-cream);
+  color: var(--theme-text);
   font-size: clamp(2rem, 4vw, 3rem);
 }
 .home-page .image-container {
   width: 100%;
   overflow: hidden;
-  border: 1px solid var(--ember-border);
+  border: 1px solid var(--theme-border);
   border-radius: 8px;
-  background: #211b17;
+  background: var(--theme-surface);
 }
 .home-page .image-container .track {
   display: flex;
@@ -381,17 +385,17 @@ p {
 /* DAILY MENU BUTTONS */
 .home-page .daily-menu {
   padding: 65px 8%;
-  background: #211b17;
+  background: var(--theme-surface);
   text-align: center;
 }
 .home-page .daily-menu h2 {
   margin-bottom: 12px;
-  color: var(--ember-cream);
+  color: var(--theme-text);
   font-size: clamp(2rem, 4vw, 3rem);
 }
 .home-page .daily-menu > p:not(.section-eyebrow) {
   margin-bottom: 28px;
-  color: var(--ember-muted);
+  color: var(--theme-muted);
 }
 .home-page .tnn-container {
   display: flex;
@@ -403,10 +407,10 @@ p {
 .home-page .tnn-button {
   min-height: 48px;
   padding: 12px 22px;
-  border: 1px solid #665044;
+  border: 1px solid var(--theme-border);
   border-radius: 5px;
-  background: var(--ember-brown);
-  color: var(--ember-cream);
+  background: var(--theme-surface-alt);
+  color: var(--theme-text);
   font-size: 0.94rem;
   font-weight: 600;
   transition:
@@ -419,8 +423,7 @@ p {
 .home-page .tnn-button:hover {
   transform: translateY(-2px);
   border-color: var(--ember-orange);
-  background: var(--ember-brown-light);
-  color: var(--ember-gold);
+  color: var(--theme-accent);
 }
 .home-page .tnn-button.active {
   border-color: var(--ember-orange);
@@ -432,8 +435,8 @@ p {
 /* TRENDING, RECOMMENDED AND OFFERS */
 .home-page .recommended-section {
   padding: 60px 8%;
-  background: var(--ember-cream);
-  color: var(--ember-dark-text);
+  background: var(--theme-page);
+  color: var(--theme-text);
 }
 .home-page .recommended-section .section-eyebrow {
   margin-bottom: 12px;
@@ -445,7 +448,7 @@ p {
 }
 .home-page .recommended-section > h2 {
   margin-bottom: 28px;
-  color: var(--ember-dark-text);
+  color: var(--theme-text);
   font-size: clamp(2rem, 4vw, 3rem);
 }
 .home-page .recommended-dishes {
@@ -457,9 +460,9 @@ p {
 .home-page .recommended-dishes .food-card {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #e5d8ca;
+  border: 1px solid var(--theme-border);
   border-radius: 7px;
-  background: #fffaf5;
+  background: var(--theme-surface);
   box-shadow: 0 5px 18px rgba(48, 37, 30, 0.06);
   transition:
     transform var(--ember-transition),
@@ -468,7 +471,7 @@ p {
 }
 .home-page .recommended-dishes .food-card:hover {
   transform: translateY(-5px);
-  border-color: #d7b99f;
+  border-color: var(--theme-accent);
   box-shadow: 0 12px 26px rgba(48, 37, 30, 0.13);
 }
 .home-page .recommended-dishes .food-card img {
@@ -476,26 +479,26 @@ p {
   width: 100%;
   height: 220px;
   object-fit: cover;
-  background: var(--ember-cream-dark);
+  background: var(--theme-surface-alt);
 }
 .home-page .recommended-dishes .food-card-content {
   padding: 20px;
 }
 .home-page .recommended-dishes .food-card h3 {
   margin-bottom: 10px;
-  color: var(--ember-dark-text);
+  color: var(--theme-text);
   font-size: 1.35rem;
 }
 .home-page .recommended-dishes .food-card p {
   margin-bottom: 0;
-  color: var(--ember-dark-muted);
+  color: var(--theme-muted);
   font-size: 0.95rem;
   line-height: 1.75;
 }
 .home-page .recommended-dishes .food-card strong {
   display: block;
   margin-top: 12px;
-  color: var(--ember-orange-hover);
+  color: var(--theme-accent);
   font-size: 1rem;
 }
 .home-page .recommended-dishes .food-card del {
@@ -505,7 +508,7 @@ p {
   font-size: 0.9rem;
 }
 .home-page .recommended-section.offers-section {
-  background: var(--ember-cream-dark);
+  background: var(--theme-surface-alt);
 }
 .home-page .offers-section .food-card {
   border-top: 3px solid var(--ember-orange);
@@ -928,4 +931,108 @@ footer p,
   .ember-floating-book:hover {
     transform: none;
   }
+}
+
+/* =========================================
+   EMBER HOUSE - GLOBAL THEME COLOUR LINK
+========================================= */
+
+:root {
+  --ember-black: var(--theme-page);
+  --ember-deep-black: var(--theme-page);
+  --ember-brown: var(--theme-surface);
+  --ember-brown-light: var(--theme-surface-alt);
+
+  --ember-cream-dark: var(--theme-surface-alt);
+
+  --ember-text: var(--theme-text);
+  --ember-muted: var(--theme-muted);
+  --ember-dark-text: var(--theme-text);
+  --ember-dark-muted: var(--theme-muted);
+
+  --ember-border: var(--theme-border);
+}
+
+/* Apply the selected theme to the main application */
+html[data-theme="dark"] body,
+html[data-theme="light"] body {
+  background-color: var(--theme-page);
+  color: var(--theme-text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* =========================================
+   HOME PAGE - THEME TEXT CONTRAST FIX
+========================================= */
+
+.hero-section h1 {
+  color: var(--theme-text) !important;
+}
+
+.hero-section > p:not(.section-eyebrow) {
+  color: var(--theme-text) !important;
+}
+
+.hero-section .section-eyebrow {
+  color: var(--theme-accent) !important;
+}
+
+/* =========================================
+   LIGHT MODE - HOME PAGE CONTRAST
+========================================= */
+
+:root[data-theme="light"] .hero-section h1,
+:root[data-theme="light"] .hero-section > p:not(.section-eyebrow) {
+  color: #fffaf5 !important;
+}
+
+:root[data-theme="light"] .hero-section .section-eyebrow {
+  color: #e8aa59 !important;
+}
+
+:root[data-theme="light"] .menu-preview h2,
+:root[data-theme="light"] .menu-preview > p:not(.section-eyebrow) {
+  color: #30251e !important;
+}
+
+:root[data-theme="light"] .menu-preview .section-eyebrow {
+  color: #a65324 !important;
+}
+
+/* =========================================
+   FOOD CARDS - LIGHT MODE TEXT CONTRAST
+========================================= */
+
+:root[data-theme="light"] .food-card {
+  background: #fffaf5 !important;
+  color: #30251e !important;
+  border-color: #e0d2c4;
+}
+
+:root[data-theme="light"] .food-card-content h3 {
+  color: #30251e !important;
+}
+
+:root[data-theme="light"] .food-card-content p {
+  color: #66564a !important;
+}
+
+:root[data-theme="light"] .food-card-content strong {
+  color: #a65324 !important;
+}
+
+:root[data-theme="light"] .food-card-content del {
+  color: #88796d !important;
+}
+
+:root[data-theme="light"] .recommended-section h2,
+:root[data-theme="light"] .eh2-section h2 {
+  color: #30251e !important;
+}
+
+:root[data-theme="light"] .recommended-section .section-eyebrow,
+:root[data-theme="light"] .eh2-section .section-eyebrow {
+  color: #a65324 !important;
 }

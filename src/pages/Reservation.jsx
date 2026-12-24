@@ -1,3 +1,5 @@
+
+
 import { useState, useMemo, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Reservation.css";
@@ -7,25 +9,45 @@ const API = import.meta.env.VITE_API_URL;
 const SEATING = ["Dining room", "Fire counter", "Patio"];
 const MEALS = ["Breakfast", "Lunch", "Dinner"];
 
+// Placeholder image paths. Import the actual photos later.
+const SEATING_OPTIONS = {
+  "Dining room": {
+    image: "/images/dining-room.jpg",
+    description: "Enjoy a relaxed meal in our warm and elegant dining space.",
+  },
+  "Fire counter": {
+    image: "/images/fire-counter.jpg",
+    description:
+      "Experience the energy of wood-fire cooking from the heart of the kitchen.",
+  },
+  Patio: {
+    image: "/images/patio.jpg",
+    description: "Enjoy your meal outdoors in a calm and welcoming setting.",
+  },
+};
+
 const today = () => {
   const d = new Date();
   const p = (n) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 };
 
-// Turns "7:30 AM" into minutes after midnight, so times can be grouped.
 const toMinutes = (label) => {
   const [clock, period] = label.split(" ");
   let [h, m] = clock.split(":").map(Number);
+
   if (period === "PM" && h !== 12) h += 12;
   if (period === "AM" && h === 12) h = 0;
+
   return h * 60 + m;
 };
 
 const groupName = (label) => {
   const mins = toMinutes(label);
+
   if (mins < 11 * 60) return "Breakfast";
   if (mins < 17 * 60) return "Lunch";
+
   return "Dinner";
 };
 
@@ -35,26 +57,30 @@ function Reservation() {
   const [time, setTime] = useState("");
   const [meal, setMeal] = useState("Breakfast");
   const [seat, setSeat] = useState(SEATING[0]);
+
   const [form, setForm] = useState({
     name: "",
     phone: "",
     email: "",
     notes: "",
   });
+
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
-  const [auth, setAuth] = useState("checking"); // checking | in | out
+  const [auth, setAuth] = useState("checking");
+
   const [availability, setAvailability] = useState({
     loading: true,
     closed: false,
     message: "",
     slots: [],
   });
+
   const [refresh, setRefresh] = useState(0);
 
-  // Find out whether the guest is logged in, and prefill their details.
+  // Check login and prefill guest details.
   useEffect(() => {
     let cancelled = false;
 
@@ -63,7 +89,9 @@ function Reservation() {
         const response = await fetch(`${API}/me.php`, {
           credentials: "include",
         });
+
         const data = await response.json();
+
         if (cancelled) return;
 
         if (data.success) {
@@ -72,6 +100,7 @@ function Reservation() {
             name: f.name || data.user.name,
             email: f.email || data.user.email,
           }));
+
           setAuth("in");
         } else {
           setAuth("out");
@@ -88,10 +117,9 @@ function Reservation() {
     };
   }, []);
 
-  const set = (k) => (e) =>
-    setForm({ ...form, [k]: e.target.value });
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  // Ask the server which times still have enough seats on the chosen date.
+  // Load available reservation times.
   useEffect(() => {
     if (auth !== "in") return;
 
@@ -104,6 +132,7 @@ function Reservation() {
         const response = await fetch(
           `${API}/availability.php?date=${encodeURIComponent(date)}`,
         );
+
         const data = await response.json();
 
         if (cancelled) return;
@@ -115,6 +144,7 @@ function Reservation() {
             message: data.message || "Could not load times.",
             slots: [],
           });
+
           return;
         }
 
@@ -143,17 +173,17 @@ function Reservation() {
     };
   }, [date, auth, refresh]);
 
-  // When new times load, open the first meal tab that has free times.
+  // Automatically select the first meal with available times.
   useEffect(() => {
     const first = MEALS.find((m) =>
       availability.slots.some(
         (s) => groupName(s.time) === m && s.remaining > 0,
       ),
     );
+
     if (first) setMeal(first);
   }, [availability.slots]);
 
-  // A time is unavailable when fewer seats are left than the party size.
   const slots = useMemo(
     () =>
       availability.slots.map((s) => ({
@@ -165,8 +195,14 @@ function Reservation() {
   );
 
   const groups = useMemo(() => {
-    const result = { Breakfast: [], Lunch: [], Dinner: [] };
+    const result = {
+      Breakfast: [],
+      Lunch: [],
+      Dinner: [],
+    };
+
     slots.forEach((s) => result[groupName(s.t)].push(s));
+
     return result;
   }, [slots]);
 
@@ -185,6 +221,7 @@ function Reservation() {
   const chosen = slots.find((s) => s.t === time);
   const timeValid = chosen && !chosen.full;
 
+  // Submit reservation.
   const submit = async (e) => {
     e.preventDefault();
     setServerError("");
@@ -223,7 +260,9 @@ function Reservation() {
       const response = await fetch(`${API}/reserve.php`, {
         method: "POST",
         credentials: "include",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
           name: form.name,
           phone: form.phone,
@@ -244,9 +283,8 @@ function Reservation() {
       }
 
       if (!response.ok || !data.success) {
-        setServerError(
-          data.message || "Could not save the reservation.",
-        );
+        setServerError(data.message || "Could not save the reservation.");
+
         setRefresh((n) => n + 1);
         return;
       }
@@ -254,9 +292,7 @@ function Reservation() {
       setDone(true);
       setRefresh((n) => n + 1);
     } catch {
-      setServerError(
-        "Unable to reach the server. Please try again.",
-      );
+      setServerError("Unable to reach the server. Please try again.");
     } finally {
       setSaving(false);
     }
@@ -266,7 +302,13 @@ function Reservation() {
     setDone(false);
     setTime("");
     setServerError("");
-    setForm({ name: "", phone: "", email: "", notes: "" });
+    setForm({
+      name: "",
+      phone: "",
+      email: "",
+      notes: "",
+    });
+
     setRefresh((n) => n + 1);
   };
 
@@ -276,6 +318,7 @@ function Reservation() {
         <aside className="eh-side">
           <div>
             <h1>Ember House</h1>
+
             <p>
               Wood-fire cooking, one hearth, no shortcuts. Reserve a table for
               breakfast, lunch or dinner.
@@ -284,13 +327,18 @@ function Reservation() {
 
           <div className="eh-info">
             <div>
-              <b>Open</b>Monday to Saturday, 7 AM to 10 PM. Closed on Sundays.
+              <b>Open</b>
+              Monday to Saturday, 7 AM to 10 PM. Closed on Sundays.
             </div>
+
             <div>
-              <b>Parties of 9 or more</b>Call us at +254 713456789 to book
+              <b>Parties of 9 or more</b>
+              Call us at +254 713456789 to book.
             </div>
+
             <div>
-              <b>Holding your table</b>We hold it for 15 minutes past your time
+              <b>Holding your table</b>
+              We hold it for 15 minutes past your time.
             </div>
           </div>
         </aside>
@@ -303,6 +351,7 @@ function Reservation() {
               <h1 style={{ fontSize: "clamp(34px,5vw,52px)" }}>
                 Log in to reserve
               </h1>
+
               <p>You need an account to book a table at Ember House.</p>
 
               <div
@@ -403,9 +452,7 @@ function Reservation() {
                     }}
                   />
 
-                  {errors.date && (
-                    <div className="eh-err">{errors.date}</div>
-                  )}
+                  {errors.date && <div className="eh-err">{errors.date}</div>}
                 </div>
 
                 <div>
@@ -421,7 +468,7 @@ function Reservation() {
                       aria-label="Fewer guests"
                       disabled={party <= 1}
                       onClick={() => {
-                        setParty(party - 1);
+                        setParty((p) => p - 1);
                       }}
                     >
                       −
@@ -436,7 +483,7 @@ function Reservation() {
                       aria-label="More guests"
                       disabled={party >= 8}
                       onClick={() => {
-                        setParty(party + 1);
+                        setParty((p) => p + 1);
                         setTime("");
                       }}
                     >
@@ -479,6 +526,7 @@ function Reservation() {
                             onClick={() => setMeal(m)}
                           >
                             <span>{m}</span>
+
                             <small>
                               {openCount} {openCount === 1 ? "time" : "times"}
                             </small>
@@ -521,9 +569,7 @@ function Reservation() {
                   </>
                 )}
 
-                {errors.time && (
-                  <div className="eh-err">{errors.time}</div>
-                )}
+                {errors.time && <div className="eh-err">{errors.time}</div>}
 
                 <div className="eh-fine">
                   Crossed-out times do not have enough seats left for your
@@ -532,20 +578,49 @@ function Reservation() {
                 </div>
               </div>
 
+              {/* Seating selection with photo previews */}
               <div className="eh-sec">
-                <h2>Seating</h2>
+                <h2>Choose your seating</h2>
+
+                <p className="eh-seat-intro">
+                  Choose the atmosphere you'd enjoy for your meal. Select an
+                  option to see more.
+                </p>
 
                 <div className="eh-seat">
-                  {SEATING.map((s) => (
-                    <button
-                      type="button"
-                      key={s}
-                      aria-pressed={seat === s}
-                      onClick={() => setSeat(s)}
-                    >
-                      {s}
-                    </button>
-                  ))}
+                  {SEATING.map((s) => {
+                    const option = SEATING_OPTIONS[s];
+
+                    return (
+                      <button
+                        type="button"
+                        key={s}
+                        className={`eh-seat-option ${
+                          seat === s ? "selected" : ""
+                        }`}
+                        aria-pressed={seat === s}
+                        onClick={() => setSeat(s)}
+                      >
+                        <span className="eh-seat-image">
+                          <img
+                            src={option.image}
+                            alt={`${s} seating at Ember House`}
+                            loading="lazy"
+                          />
+                        </span>
+
+                        <span className="eh-seat-name">{s}</span>
+
+                        <span className="eh-seat-description">
+                          {option.description}
+                        </span>
+
+                        {seat === s && (
+                          <span className="eh-seat-selected">Selected</span>
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -563,9 +638,7 @@ function Reservation() {
                       onChange={set("name")}
                     />
 
-                    {errors.name && (
-                      <div className="eh-err">{errors.name}</div>
-                    )}
+                    {errors.name && <div className="eh-err">{errors.name}</div>}
                   </div>
 
                   <div>
@@ -600,9 +673,7 @@ function Reservation() {
                     onChange={set("email")}
                   />
 
-                  {errors.email && (
-                    <div className="eh-err">{errors.email}</div>
-                  )}
+                  {errors.email && <div className="eh-err">{errors.email}</div>}
                 </div>
 
                 <div>
@@ -621,15 +692,9 @@ function Reservation() {
                 </div>
               </div>
 
-              {serverError && (
-                <div className="eh-err">{serverError}</div>
-              )}
+              {serverError && <div className="eh-err">{serverError}</div>}
 
-              <button
-                type="submit"
-                className="eh-go"
-                disabled={saving}
-              >
+              <button type="submit" className="eh-go" disabled={saving}>
                 {saving ? "Saving..." : "Confirm reservation"}
               </button>
 
@@ -638,9 +703,8 @@ function Reservation() {
                   Need to change it later? You can edit or cancel it under My
                   Reservations.
                 </p>
-                <p>
-                  If you have any questions, call us at +254 713456789.
-                </p>
+
+                <p>If you have any questions, call us at +254 713456789.</p>
               </div>
             </form>
           )}

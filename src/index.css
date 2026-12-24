@@ -1,0 +1,66 @@
+/* =========================================
+   EMBER HOUSE - GLOBAL THEME SYSTEM
+========================================= */
+
+:root {
+  color-scheme: dark;
+
+  --theme-page: #171412;
+  --theme-surface: #211b17;
+  --theme-surface-alt: #29221d;
+  --theme-text: #f6efe7;
+  --theme-muted: #b8ada3;
+  --theme-border: #514239;
+  --theme-input: #171310;
+  --theme-accent: #d97732;
+}
+
+/* LIGHT MODE */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --theme-page: #f8f3ed;
+  --theme-surface: #fffaf5;
+  --theme-surface-alt: #eee3d5;
+  --theme-text: #30251e;
+  --theme-muted: #66564a;
+  --theme-border: #e0d2c4;
+  --theme-input: #ffffff;
+  --theme-accent: #b85d20;
+}
+
+/* DARK MODE */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --theme-page: #171412;
+  --theme-surface: #211b17;
+  --theme-surface-alt: #29221d;
+  --theme-text: #f6efe7;
+  --theme-muted: #b8ada3;
+  --theme-border: #514239;
+  --theme-input: #171310;
+  --theme-accent: #d97732;
+}
+
+/* Smooth global theme transitions */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--theme-page);
+  color: var(--theme-text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  color-scheme: inherit;
+}

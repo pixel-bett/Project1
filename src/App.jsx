@@ -27,7 +27,7 @@ import "./App.css";
 const API_BASE = "http://localhost/ember-house-api";
 
 function ProtectedAdminRoute({ children }) {
-  const [authState, setAuthState] = useState("checking"); // "checking" | "allowed" | "denied"
+  const [authState, setAuthState] = useState("checking");
   const location = useLocation();
 
   useEffect(() => {
@@ -89,7 +89,6 @@ function FloatingBookButton() {
   const location = useLocation();
   const currentPath = location.pathname.toLowerCase();
 
-  // Hide on reservation, administrator and preview pages
   if (
     currentPath === "/reservation" ||
     currentPath === "/admindashboard" ||
@@ -109,14 +108,14 @@ function FloatingBookButton() {
   );
 }
 
-function AppShell() {
+function AppShell({ theme, onToggleTheme }) {
   const location = useLocation();
   const path = location.pathname.toLowerCase();
   const isAdminRoute = path === "/admindashboard" || path === "/corbel-preview";
 
   return (
     <>
-      {!isAdminRoute && <Header />}
+      {!isAdminRoute && <Header theme={theme} onToggleTheme={onToggleTheme} />}
 
       <FloatingBookButton />
 
@@ -128,6 +127,7 @@ function AppShell() {
         <Route path="/Register" element={<Register />} />
         <Route path="/Reservation" element={<Reservation />} />
         <Route path="/MyReservations" element={<MyReservations />} />
+
         <Route
           path="/AdminDashboard"
           element={
@@ -136,9 +136,8 @@ function AppShell() {
             </ProtectedAdminRoute>
           }
         />
-        <Route path="/corbel-preview" element={<CorbelPreview />} />
 
-        {/* <Route path='/services' element={<Services/>}/> */}
+        <Route path="/corbel-preview" element={<CorbelPreview />} />
       </Routes>
 
       {!isAdminRoute && <Footer />}
@@ -147,9 +146,31 @@ function AppShell() {
 }
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem("ember-house-theme") || "dark";
+    } catch {
+      return "dark";
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+
+    try {
+      localStorage.setItem("ember-house-theme", theme);
+    } catch {
+      // Theme still works for the current session if storage is unavailable.
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
+  };
+
   return (
     <BrowserRouter>
-      <AppShell />
+      <AppShell theme={theme} onToggleTheme={toggleTheme} />
     </BrowserRouter>
   );
 }

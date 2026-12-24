@@ -251,3 +251,28 @@
     display: none;
   }
 }
+
+/* =========================================
+   MY RESERVATIONS - LIGHT MODE CONTRAST
+   Keep the dark card, make its text readable.
+========================================= */
+
+:root[data-theme="light"] .login-card {
+  color: #f1e9df;
+}
+
+:root[data-theme="light"] .login-card h1,
+:root[data-theme="light"] .login-card h2,
+:root[data-theme="light"] .login-card h3 {
+  color: #f1e9df !important;
+}
+
+:root[data-theme="light"] .login-card p,
+:root[data-theme="light"] .login-card label,
+:root[data-theme="light"] .login-card span {
+  color: #e5d9cc;
+}
+
+:root[data-theme="light"] .login-card strong {
+  color: #c9a46a;
+}
