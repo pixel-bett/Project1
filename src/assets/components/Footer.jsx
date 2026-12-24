@@ -1,28 +1,14 @@
+import "./Footer.css";
+
 function Footer() {
   return (
-    <div
-      className="footer"
-      style={{
-        color: "var(--ember-muted)",
-        gap: "50px",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "50px",
-        background: "var(--ember-deep-black)",
-        textAlign: "center",
-      }}
-    >
-      <i style={{ textAlign: "center" }}>
+    <div className="footer ember-footer">
+      <i>
         Ember House Slow Smoke.
-        <span style={{ color: "#fa0303" }}> Bold Fire.</span> Unforgettable
+        <span className="ember-footer-accent"> Bold Fire.</span> Unforgettable
         Flavor.
       </i>
-      <div
-        className="main footer"
-        style={{ display: "flex", flexDirection: "row" }}
-      >
+      <div className="main footer ember-footer-details">
         Copyright © 2023 Ember House<br></br>
         All rights reserved<br></br>
         Ember House<br></br>

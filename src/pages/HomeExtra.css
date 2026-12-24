@@ -1,5 +1,5 @@
 /* Extra styles for the upgraded Home page.
-   Every class starts with "eh2-" so nothing in App.css is touched. */
+   Theme colours (--theme-*) come from index.css. */
 
 .eh2-actions {
   display: flex;
@@ -13,8 +13,8 @@
   display: inline-block;
   padding: 12px 28px;
   border-radius: 8px;
-  border: 2px solid #fa0303;
-  background: #fa0303;
+  border: 2px solid var(--ember-orange-hover);
+  background: var(--ember-orange-hover);
   color: #ffffff;
   font-weight: 600;
   text-decoration: none;
@@ -26,6 +26,7 @@
 }
 
 .eh2-btn:hover {
+  color: #ffffff;
   filter: brightness(1.15);
 }
 
@@ -45,17 +46,48 @@
   padding: 32px 20px;
 }
 
-.eh2-stat {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
+.eh2-quotes,
+.eh2-visit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  text-align: left;
+}
+
+/* Cards: off-white in light mode, dark in dark mode */
+.eh2-stat,
+.eh2-quote,
+.eh2-visit > div {
+  border: 1px solid var(--theme-border);
   border-radius: 12px;
+  background: var(--theme-surface);
+  padding: 20px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.eh2-stat {
   padding: 20px 12px;
+}
+
+/* Orange border when you hover over a card */
+.eh2-stat:hover,
+.eh2-quote:hover,
+.eh2-visit > div:hover {
+  border-color: var(--theme-accent);
+  box-shadow:
+    0 0 0 1px var(--theme-accent),
+    0 10px 24px rgba(48, 37, 30, 0.12);
+  transform: translateY(-3px);
 }
 
 .eh2-stat strong {
   display: block;
   font-size: 1.6rem;
-  color: #fa0303;
+  color: var(--theme-accent);
 }
 
 .eh2-tabs {
@@ -67,34 +99,23 @@
 }
 
 .eh2-tabs button {
-  background: transparent;
-  color: inherit;
-  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border: 2px solid var(--theme-border);
   border-radius: 999px;
   padding: 8px 20px;
   font-weight: 600;
   cursor: pointer;
 }
 
+.eh2-tabs button:hover {
+  border-color: var(--theme-accent);
+}
+
 .eh2-tabs button[aria-pressed="true"] {
-  background: #fa0303;
-  border-color: #fa0303;
+  background: var(--ember-orange-hover);
+  border-color: var(--ember-orange-hover);
   color: #ffffff;
-}
-
-.eh2-quotes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin-top: 24px;
-  text-align: left;
-}
-
-.eh2-quote {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 12px;
-  padding: 20px;
 }
 
 .eh2-quote p {
@@ -103,26 +124,19 @@
 }
 
 .eh2-quote span {
-  color: #fa0303;
+  color: var(--theme-accent);
   font-weight: 600;
-}
-
-.eh2-visit {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin-top: 24px;
-  text-align: left;
-}
-
-.eh2-visit > div {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 12px;
-  padding: 20px;
 }
 
 .eh2-visit h3 {
   margin-top: 0;
-  color: #fa0303;
+  color: var(--theme-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eh2-stat:hover,
+  .eh2-quote:hover,
+  .eh2-visit > div:hover {
+    transform: none;
+  }
 }

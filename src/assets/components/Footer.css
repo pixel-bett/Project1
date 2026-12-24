@@ -1,0 +1,54 @@
+/* Footer colours: change them here */
+:root {
+  --footer-bg: var(--theme-surface);
+}
+
+:root[data-theme="light"] {
+  --footer-bg: #f1ebe3; /* soft off-white */
+}
+
+.ember-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  padding: 50px;
+  border-top: 2px solid var(--theme-accent);
+  background: var(--footer-bg);
+  color: var(--theme-muted);
+  text-align: center;
+}
+
+.ember-footer-accent {
+  color: var(--theme-accent);
+}
+
+.ember-footer-details {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  max-width: 100%;
+}
+
+.ember-footer a:hover {
+  color: var(--theme-accent);
+}
+
+@media (max-width: 600px) {
+  .ember-footer {
+    gap: 32px;
+    padding: 36px 20px 90px;
+  }
+
+  .ember-footer-details {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ember-footer-details br {
+    display: none;
+  }
+}
